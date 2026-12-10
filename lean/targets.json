@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151707-5B46-mathar-a068551-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)=4^n-\\binom{2n}{n}$ be the sequence OEIS A068551, indexed by $n=0,1,2,\\ldots$. Mathar conjectured that for every integer $n\\ge 2$,\n\n$$\nn\\,a(n)+2(3-4n)\\,a(n-1)+8(2n-3)\\,a(n-2)=0.\n$$",
+          "title": "Mathar’s recurrence conjecture for OEIS A068551",
+          "value": "The second-order recurrence determines the count of lattice-path returns at each length from the first two terms."
+        },
+        "zh": {
+          "statement": "设 $a(n)=4^n-\\binom{2n}{n}$ 为 OEIS 数列 A068551，下标为 $n=0,1,2,\\ldots$。Mathar 猜想，对每个整数 $n\\ge 2$，都有\n\n$$\nn\\,a(n)+2(3-4n)\\,a(n-1)+8(2n-3)\\,a(n-2)=0.\n$$",
+          "title": "Mathar 关于 OEIS A068551 的递推猜想",
+          "value": "给定前两项，这条二阶递推可以逐项确定各长度的格路回返总次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A068551, revision 88, FORMULA (%F), the line beginning “Conjecture” and signed by R. J. Mathar on 1 April 2012. NAME (%N) gives the closed form and OFFSET (%O) gives initial index 0.",
+        "path": "README.md",
+        "prior_credit": "R. J. Mathar proposed the recurrence on 1 April 2012. Geoffrey Critzer gave the lattice-path return interpretation in COMMENTS on 30 January 2012. Trureturing’s fixed theorem LatticeReturnsRecurrence.result proves Mathar’s recurrence for every natural index at least 2.\n\nR. J. Mathar 于 2012 年 4 月 1 日提出该递推猜想。Geoffrey Critzer 于同年 1 月 30 日在 COMMENTS 栏给出格路回返次数的解释。Trureturing 的固定定理 LatticeReturnsRecurrence.result 证明该递推对每个不小于 2 的自然数下标成立。",
+        "revision": "94f238b2261fb672425d7ddbddbf9a19089bc535",
+        "sha256": "6597159c49fd998debcb33242b2e97b201613adad5075996cf10072b8c245a26"
+      },
+      "state": "preparing",
+      "target_digest": "c50dee1818f5ae3c80a1182299a14d91a4e74920d01430006bcceb5007ed146d"
+    }
+  }
 }
