@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)=4^n-\\binom{2n}{n}$ be the sequence OEIS A068551, indexed by $n=0,1,2,\\ldots$.",
+      "id": "sequence",
+      "lean_fragment": "def matharA068551 (n : ℕ) : ℤ := 4 ^ n - ((2 * n).choose n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mathar conjectured that for every integer $n\\ge 2$,",
+      "id": "range",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is evaluated in $\\mathbb{Z}$.",
+      "id": "integer-arithmetic",
+      "lean_fragment": "(n : ℤ) * matharA068551 n +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nn\\,a(n)+2(3-4n)\\,a(n-1)+8(2n-3)\\,a(n-2)=0.\n$$",
+      "id": "recurrence",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n →\n    (n : ℤ) * matharA068551 n +\n      2 * (3 - 4 * n) * matharA068551 (n - 1) +\n      8 * (2 * n - 3) * matharA068551 (n - 2) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-94f238b2261fb672425d7ddbddbf9a19089bc535",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the exact second-order integer recurrence for the closed-form sequence at all natural indices from two onward.",
+      "credit": "R. J. Mathar proposed the recurrence on 1 April 2012. Geoffrey Critzer gave the path interpretation. The fixed Trureturing declaration LatticeReturnsRecurrence.result proves the recurrence.",
+      "motivation": "The OEIS sequence counts returns to the axis across all lattice paths of length twice the index. The recurrence determines its remaining terms from the first two.",
+      "statement": "Let $a(n)=4^n-\\binom{2n}{n}$ be the sequence OEIS A068551, indexed by $n=0,1,2,\\ldots$. Mathar conjectured that for every integer $n\\ge 2$,\n\n$$\nn\\,a(n)+2(3-4n)\\,a(n-1)+8(2n-3)\\,a(n-2)=0.\n$$",
+      "title": "Mathar’s recurrence conjecture for OEIS A068551"
+    },
+    "zh": {
+      "contribution": "形式化目标采用 OEIS 闭式定义数列，并断言整数递推对每个从二开始的自然数下标成立。",
+      "credit": "R. J. Mathar 于 2012 年 4 月 1 日提出递推猜想。Geoffrey Critzer 给出格路解释。Trureturing 的固定声明 LatticeReturnsRecurrence.result 证明了该递推。",
+      "motivation": "该数列计数指定长度的所有格路回返到横轴的总次数。这条二阶递推由前两项决定其余各项。",
+      "statement": "设 $a(n)=4^n-\\binom{2n}{n}$ 为 OEIS 数列 A068551，下标为 $n=0,1,2,\\ldots$。Mathar 猜想，对每个整数 $n\\ge 2$，都有\n\n$$\nn\\,a(n)+2(3-4n)\\,a(n-1)+8(2n-3)\\,a(n-2)=0.\n$$",
+      "title": "Mathar 关于 OEIS A068551 的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151707-5B46-mathar-a068551-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first recurrence instance is at index two and uses the already defined sequence terms at indices two, one and zero.",
+    "correspondence": {
+      "conclusion": "The frozen target asserts that the three products with coefficients n, 2(3−4n) and 8(2n−3) sum to zero at each admissible index.",
+      "correspondence": "The Lean choose expression has the same arguments as NAME. The index guard, the integer coefficients, both shifts and the zero right side all agree.",
+      "definitions": "NAME gives four to the power n minus the central binomial coefficient with upper argument 2n and lower argument n. OFFSET begins at zero.",
+      "hypotheses": "The archived reading fixes every natural index at least two with the recurrence evaluated in the integer ring.",
+      "reviewer": "site-review-7X3xNMVee4hsWxbj5tXiWlqmyiHv-2PXg7ncaVQqkxw",
+      "scope": "This target is Mathar’s displayed second-order recurrence. The snapshot lists other formulas and interpretations as separate background.",
+      "source_statement": "The archive preserves Mathar’s 1 April 2012 conjecture from OEIS A068551 revision 88. FORMULA line 280 of the supplied HTML repeats its exact recurrence."
+    },
+    "dependencies": "OEIS NAME, OFFSET and FORMULA supply the objects and relation. Mathlib supplies natural choose. The pinned Trureturing theorem is the later proof citation.",
+    "domains": "Sequence indices are natural numbers from zero. Values and signed recurrence arithmetic are integers.",
+    "nonvacuity": "Index two satisfies the hypothesis and the hypothesis covers every larger natural number as well.",
+    "preparer": "site-publication-94f238b2261fb672425d7ddbddbf9a19089bc535",
+    "reviewer": "site-review-7X3xNMVee4hsWxbj5tXiWlqmyiHv-2PXg7ncaVQqkxw",
+    "source_sha256": "6597159c49fd998debcb33242b2e97b201613adad5075996cf10072b8c245a26",
+    "target_digest": "c50dee1818f5ae3c80a1182299a14d91a4e74920d01430006bcceb5007ed146d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A068551, revision 88, FORMULA (%F), the line beginning “Conjecture” and signed by R. J. Mathar on 1 April 2012. NAME (%N) gives the closed form and OFFSET (%O) gives initial index 0.",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar proposed the recurrence on 1 April 2012. Geoffrey Critzer gave the lattice-path return interpretation in COMMENTS on 30 January 2012. Trureturing’s fixed theorem LatticeReturnsRecurrence.result proves Mathar’s recurrence for every natural index at least 2.\n\nR. J. Mathar 于 2012 年 4 月 1 日提出该递推猜想。Geoffrey Critzer 于同年 1 月 30 日在 COMMENTS 栏给出格路回返次数的解释。Trureturing 的固定定理 LatticeReturnsRecurrence.result 证明该递推对每个不小于 2 的自然数下标成立。",
+    "revision": "94f238b2261fb672425d7ddbddbf9a19089bc535",
+    "sha256": "6597159c49fd998debcb33242b2e97b201613adad5075996cf10072b8c245a26"
+  },
+  "source_digest": "6597159c49fd998debcb33242b2e97b201613adad5075996cf10072b8c245a26",
+  "sources": {
+    "README.md": {
+      "sha256": "6597159c49fd998debcb33242b2e97b201613adad5075996cf10072b8c245a26"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Central\n\ndef matharA068551 (n : ℕ) : ℤ := 4 ^ n - ((2 * n).choose n : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (n : ℤ) * matharA068551 n +\n      2 * (3 - 4 * n) * matharA068551 (n - 1) +\n      8 * (2 * n - 3) * matharA068551 (n - 2) = 0\n",
+    "state": "preparing",
+    "target_digest": "c50dee1818f5ae3c80a1182299a14d91a4e74920d01430006bcceb5007ed146d"
+  },
+  "target_id": "proposition"
+}

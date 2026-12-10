@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first component of OFFSET 0,2 is zero. The definition therefore includes indices zero and one for the initial recurrence instance.",
+      "clause": "sequence",
+      "conclusion": "The recurrence is asserted for the particular closed-form sequence named A068551.",
+      "definitions": "The natural binomial coefficient choose(2n,n) is coerced to integers before subtraction from the integer power of four.",
+      "dependencies": "NAME supplies the closed form and OFFSET supplies the first index. Mathlib implements the natural choose function.",
+      "hypotheses": "The definition accepts all natural indices. The lower bound two belongs to the recurrence separately.",
+      "nonvacuity": "OEIS lists 0, 2 and 10 as its first terms, consistent with the closed form at indices zero, one and two.",
+      "quantifiers": "The closed form defines the same sequence at every natural index, beginning at zero.",
+      "scope_and_credit": "The OEIS NAME defines the sequence. Geoffrey Critzer supplied the lattice-path interpretation in COMMENTS and R. J. Mathar proposed the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the subscripts n, n − 1 and n − 2 are 2, 1 and 0. For every allowed n, natural subtraction agrees with those nonnegative indices.",
+      "clause": "range",
+      "conclusion": "For each n satisfying the lower bound, the same three-term equality is required.",
+      "definitions": "The integer n in the prose is identified with its natural representative under the explicit lower bound two.",
+      "dependencies": "OEIS OFFSET fixes index zero and the two backward shifts explain why the archived conjecture starts at two.",
+      "hypotheses": "Both the frozen statement and the archived reading of issue #10754 impose the inclusive lower bound two.",
+      "nonvacuity": "The bound holds at n = 2 and at every larger natural number, giving an infinite range of obligations.",
+      "quantifiers": "The universal quantifier covers every natural n with 2 ≤ n, which is precisely every integer at least two.",
+      "scope_and_credit": "The formula is Mathar’s. The explicit quantifier and endpoint use the archived interpretation recorded for Trureturing issue #10754.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the least allowed index, 3 − 4n is −5. Integer subtraction preserves this sign, while the shifted indices remain natural.",
+      "clause": "integer-arithmetic",
+      "conclusion": "The sum of the three signed integer products is required to equal the integer zero.",
+      "definitions": "The explicit cast on the first n and the integer-valued sequence fix the coefficient products and sum in ℤ.",
+      "dependencies": "The archive explicitly reads the recurrence in ℤ. The Lean sequence has codomain ℤ and coefficients in each product are integers.",
+      "hypotheses": "The bound on n concerns indices only. Signed coefficient subtraction uses integer arithmetic throughout.",
+      "nonvacuity": "Each allowed index produces three defined integer terms from the closed form, and the index two is allowed.",
+      "quantifiers": "The integer-ring interpretation applies to the equality for every index admitted by the universal quantifier.",
+      "scope_and_credit": "The integer-ring reading gives Mathar’s signed recurrence its stated meaning and agrees with the archived interpretation in issue #10754.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the formula uses the first three sequence values. Both predecessor indices exist for every larger n as well.",
+      "clause": "recurrence",
+      "conclusion": "The coefficients are n, 2(3−4n), and 8(2n−3) in order at indices n, n−1 and n−2, and their weighted sum is zero.",
+      "definitions": "Every occurrence of matharA068551 evaluates the same closed form at the corresponding index.",
+      "dependencies": "FORMULA provides the coefficients and signs. The fixed Trureturing result proves the same equality using the same definition and index bound.",
+      "hypotheses": "The only guard is the stated inclusive lower bound. No initial values are imposed as extra assumptions because the closed form already fixes them.",
+      "nonvacuity": "This is an equality on an explicitly defined sequence across all admissible indices, beyond the sequence values listed in OEIS.",
+      "quantifiers": "The equality is the conclusion of the implication for each individual n with 2 ≤ n.",
+      "scope_and_credit": "R. J. Mathar proposed this second-order recurrence in 2012. Trureturing’s result proves the whole frozen proposition in the affirmative direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80ecf15b52bf25affcd047a9089de61537879b2c23953735d47451f78ace5967",
+  "repository": "lean4human/L4H-20261210-151707-5B46-mathar-a068551-recurrence",
+  "reviewer_operation": "site-review-7X3xNMVee4hsWxbj5tXiWlqmyiHv-2PXg7ncaVQqkxw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "NAME and OFFSET define the full sequence. The archive’s revision 88 quotation and its issue #10754 reading supply the entire attributed recurrence, integer arithmetic and inclusive range. The frozen README and Target contain each obligation. The supplied HTML preserves the same equation under the D-finite wording and presents the alternate recurrence and other formulas as background without a separate question.",
+  "source_digest": "6597159c49fd998debcb33242b2e97b201613adad5075996cf10072b8c245a26",
+  "target_id": "proposition"
+}
